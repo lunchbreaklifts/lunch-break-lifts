@@ -4,10 +4,12 @@ name: Daily post
 # Also runnable by hand from the Actions tab. At most posts_per_day posts, at least 4h apart.
 on:
   schedule:
-    # Checks every hour from about 9am to 9pm Denver time; publish.py posts when a slot is due.
+    # Checks three times an hour from about 9am to 9pm Denver time; publish.py posts when a slot is due.
     # Slots are 12:00 and 18:00 until Instagram reports when followers are online (best_times.json).
-    - cron: "7 16-23 * * *"
-    - cron: "7 0-4 * * *"
+    # Dec 2026: GitHub was only starting ~2 of the 13 hourly checks a day, so posts were missed.
+    # More checks (at odd minutes, away from the busy top of the hour) make a missed slot rare.
+    - cron: "7,27,47 16-23 * * *"
+    - cron: "7,27,47 0-4 * * *"
   workflow_dispatch:
 
 permissions:
