@@ -1,7 +1,8 @@
 name: Comments and daily summary
 
 # Replies to comments in the morning and ~30 and ~90 min after each post (cron is UTC).
-# The 8pm run also sends the daily summary as a GitHub issue (you get a notification).
+# These GitHub timers are the backup: cron-job.org starts this at 8:40am, 12:40, 1:40, 6:40, 7:40pm,
+# and at 8:10pm with summary=true, which sends the daily summary as a GitHub issue.
 on:
   schedule:
     - cron: "11 15 * * *"   # morning
@@ -48,7 +49,7 @@ jobs:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
-          WANT_SUMMARY: ${{ github.event.schedule == '7 2 * * *' || inputs.summary == true }}
+          WANT_SUMMARY: ${{ inputs.summary == true }}  # summary comes from the cron-job.org 8:10pm run (Dec 2026)
         run: |
           if [ "$WANT_SUMMARY" = "true" ]; then
             python insights.py || true   # fresh numbers for the summary and the report page
