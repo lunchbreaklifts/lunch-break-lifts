@@ -300,8 +300,13 @@ def with_cta(caption):
     """Make sure the caption invites people to comment the keyword for the free plan."""
     lead = CONFIG.get("lead_magnet", {})
     kw = lead.get("keyword", "")
-    if not lead.get("enabled") or not kw or kw.lower() in caption.lower():
-        return caption
+    follow = f"Follow {CONFIG.get('handle', '@lunch_breaklifts')} for a new lunch break workout every weekday."
+    if "follow" not in caption.lower():
+        # Most viewers are non-followers who see one Reel; a plain follow line gives them the reason to stay.
+        caption = f"{caption}\n\n{follow}"
+    import re
+    if not lead.get("enabled") or not kw or re.search(rf"\b{re.escape(kw)}\b", caption):
+        return caption  # keyword already there (matched as a whole word, so the handle doesn't count)
     return f"{caption}\n\nComment {kw} and I'll DM you my free 30-day lunch break workout plan."
 
 
