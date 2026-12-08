@@ -105,7 +105,5 @@
   "a8eda28ad58020c2": "2026-11-20T08:59:59-07:00",
   "fdb84eba7227a227": "2026-11-22T13:30:35-07:00"
  },
- "cross_notes": {
-  "YouTube": "The API server failed to successfully process the request. While this can be a transient error, it usually indicates that the request's input is invalid. Check "
- }
+ "cross_notes": {}
 }
