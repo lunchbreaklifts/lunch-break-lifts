@@ -1,8 +1,5 @@
 {
  "handled": {
-  "th:17952925278084169": {
-   "at": "2026-11-09T13:38:17-07:00"
-  },
   "18119279710821637": {
    "at": "2026-11-20T08:59:59-07:00"
   },
@@ -14,18 +11,6 @@
   }
  },
  "log": [
-  {
-   "at": "2026-11-09T13:38:17-07:00",
-   "post": "20261106-477a",
-   "cid": "th:17952925278084169",
-   "who": "b20c5579c0be2cab",
-   "platform": "Threads",
-   "reply": "right? once it's on the calendar there's nothing to debate. noon just works better for a lot of people in winter.",
-   "needs_human": false,
-   "question": false,
-   "action": "reply",
-   "reason": "thanks or compliment"
-  },
   {
    "at": "2026-11-20T08:59:59-07:00",
    "post": "20261115-d11",
