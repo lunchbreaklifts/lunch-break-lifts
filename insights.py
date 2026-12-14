@@ -116,9 +116,17 @@ def main():
         row = {"id": p["id"], "media_id": p["media_id"], "format": p.get("format", ""),
                "style": p.get("style", ""), "hook": p["hook"], "published_at": p["published_at"],
                "checked_at": now}
-        row.update({k: m.get(k, 0) for k in METRICS})
+        prev = stats.get(p["id"], {})
+        if "reach" not in m and "views" not in m and prev:
+            # Instagram sometimes answers with only part of the numbers (e.g. when busy or rate-limited).
+            # Keep the last good row instead of overwriting real numbers with zeros (Dec 2026 bug).
+            print(f"  [{p['id']}] got partial stats, keeping the previous numbers")
+            continue
+        row.update({k: (m[k] if k in m else prev.get(k, 0)) for k in METRICS})
         if m.get(WATCH):
             row["avg_watch_s"] = round(float(m[WATCH]) / 1000, 1)
+        elif prev.get("avg_watch_s"):
+            row["avg_watch_s"] = prev["avg_watch_s"]
         row["score"] = score(row)
         stats[p["id"]] = row
         updated += 1
