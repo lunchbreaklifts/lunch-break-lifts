@@ -2,6 +2,9 @@
  "handled": {
   "18388730845225955": {
    "at": "2026-11-27T03:46:13-07:00"
+  },
+  "th:18080790503470802": {
+   "at": "2026-12-25T08:40:39-07:00"
   }
  },
  "log": [
@@ -15,6 +18,18 @@
    "needs_human": false,
    "reason": "thanks or compliment",
    "question": false
+  },
+  {
+   "at": "2026-12-25T08:40:39-07:00",
+   "post": "20261220-cde8",
+   "cid": "th:18080790503470802",
+   "who": "dc8e5ccf74b63c3a",
+   "platform": "Threads",
+   "reply": "haha leg day always sends the bill the next morning. handrail's your best friend, and slow and steady still gets you to the top \ud83d\ude02",
+   "needs_human": false,
+   "question": false,
+   "action": "reply",
+   "reason": "thanks or compliment"
   }
  ],
  "followers": {
