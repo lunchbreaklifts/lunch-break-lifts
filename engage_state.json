@@ -1,24 +1,10 @@
 {
  "handled": {
-  "18388730845225955": {
-   "at": "2026-11-27T03:46:13-07:00"
-  },
   "th:18080790503470802": {
    "at": "2026-12-25T08:40:39-07:00"
   }
  },
  "log": [
-  {
-   "at": "2026-11-27T03:46:13-07:00",
-   "post": "20261122-eade",
-   "cid": "18388730845225955",
-   "who": "b38e1797d9fae3d6",
-   "action": "reply",
-   "reply": "glad you like it! the whole workout's in the caption: two second hold up top, slow lower, 3 sets of 12 after leg day.",
-   "needs_human": false,
-   "reason": "thanks or compliment",
-   "question": false
-  },
   {
    "at": "2026-12-25T08:40:39-07:00",
    "post": "20261220-cde8",
